@@ -973,7 +973,7 @@ export default function App() {
                           }))
                         }
                         placeholder={t.shopPlaceholder}
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[#0F1726]"
                       />
                     </div>
                     <div className="relative">
@@ -988,7 +988,7 @@ export default function App() {
                           }))
                         }
                         aria-label={t.billDate}
-                        className="font-mono-num w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-slate-200 sm:w-auto"
+                        className="font-mono-num w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-700 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-slate-200 dark:focus:border-emerald-500 dark:focus:bg-[#0F1726] sm:w-auto"
                       />
                     </div>
                   </div>
