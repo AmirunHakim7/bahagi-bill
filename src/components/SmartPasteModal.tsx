@@ -335,7 +335,7 @@ export function SmartPasteModal({
                 value={rawText}
                 onChange={(e) => handleTextChange(e.target.value)}
                 placeholder={t.smartPastePlaceholder}
-                className="font-mono-num w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-slate-100 dark:placeholder:text-slate-500"
+                className="font-mono-num w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-900 placeholder:font-sans placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[#0F1726]"
               />
             </>
           ) : (

@@ -376,7 +376,7 @@ export function PeopleSection({
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
             placeholder={t.addPersonPlaceholder}
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[#0F1726]"
           />
         </div>
         <button
@@ -760,7 +760,7 @@ export function PeopleSection({
                         onUpdatePayer({ ...payer, bankName: e.target.value })
                       }
                       placeholder={t.bankNamePlaceholder}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[#0F1726]"
                     />
                     <datalist id="malaysian-banks-list">
                       {MALAYSIAN_BANKS.map((bank) => (
@@ -779,7 +779,7 @@ export function PeopleSection({
                         onUpdatePayer({ ...payer, accountNumber: e.target.value })
                       }
                       placeholder={t.accountNumberPlaceholder}
-                      className="font-mono-num w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500"
+                      className="font-mono-num w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-slate-700/80 dark:bg-[#0B101B] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-500 dark:focus:bg-[#0F1726]"
                     />
                   </div>
                 </div>
