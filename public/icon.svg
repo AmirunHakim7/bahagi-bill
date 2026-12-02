@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="obsidianBg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#0A3B2E"/>
+      <stop offset="55%" stop-color="#06191C"/>
+      <stop offset="100%" stop-color="#050B12"/>
+    </radialGradient>
+    <radialGradient id="auraGlow" cx="50%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassCard" x1="120" y1="90" x2="390" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#EFF7F4"/>
+      <stop offset="100%" stop-color="#D7EAE4"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="280" y1="295" x2="345" y2="365" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <linearGradient id="emeraldCoin" x1="285" y1="300" x2="340" y2="355" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Obsidian Fintech Squircle Base -->
+  <rect width="512" height="512" rx="116" fill="url(#obsidianBg)"/>
+  <circle cx="256" cy="256" r="210" fill="url(#auraGlow)"/>
+
+  <!-- Slightly angled split frosted-glass receipt -->
+  <g transform="rotate(-8 256 256)">
+    <!-- Upper half of receipt -->
+    <rect x="142" y="106" width="228" height="132" rx="26" fill="url(#glassCard)"/>
+    <rect x="172" y="138" width="112" height="15" rx="7.5" fill="#CBD5E1" opacity="0.85"/>
+    <rect x="172" y="166" width="164" height="15" rx="7.5" fill="#CBD5E1" opacity="0.72"/>
+    <rect x="172" y="194" width="98" height="15" rx="7.5" fill="#CBD5E1" opacity="0.6"/>
+
+    <!-- Glowing Emerald & Gold Perforation Beam -->
+    <g filter="url(#glow)">
+      <rect x="108" y="251" width="22" height="10" rx="5" fill="#34D399" opacity="0.75"/>
+      <rect x="144" y="251" width="28" height="10" rx="5" fill="#10B981"/>
+      <rect x="186" y="251" width="32" height="10" rx="5" fill="#FBBF24"/>
+      <rect x="232" y="251" width="34" height="10" rx="5" fill="#FDE68A"/>
+      <rect x="280" y="251" width="32" height="10" rx="5" fill="#FBBF24"/>
+      <rect x="326" y="251" width="28" height="10" rx="5" fill="#10B981"/>
+      <rect x="368" y="251" width="22" height="10" rx="5" fill="#34D399" opacity="0.75"/>
+    </g>
+
+    <!-- Lower half of receipt -->
+    <rect x="142" y="274" width="228" height="126" rx="26" fill="url(#glassCard)"/>
+    <!-- Emerald & Gold Accent Emblem -->
+    <circle cx="308" cy="336" r="34" fill="#10B981" opacity="0.22"/>
+    <circle cx="308" cy="336" r="27" fill="url(#emeraldCoin)" stroke="url(#goldRing)" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Authentic thermal receipt scalloped bottom edge */
+.receipt-scallop {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.receipt-scallop::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 10px;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 8px 10px, #F3F6F5 6px, transparent 6.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+.dark .receipt-scallop::after {
+  background-image: radial-gradient(circle at 8px 10px, #070B12 6px, transparent 6.5px);
+}
+
+/* Ticket-style dashed tear-line with circular left/right punch cutouts */
+.receipt-perforation {
+  position: relative;
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.receipt-perforation::before,
+.receipt-perforation::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #F3F6F5;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dark .receipt-perforation::before,
+.dark .receipt-perforation::after {
+  background-color: #070B12;
+  border-color: rgba(30, 41, 59, 0.95);
+}
+
+.receipt-perforation::before {
+  left: -11px;
+  clip-path: inset(0 0 0 9px);
+}
+
+.receipt-perforation::after {
+  right: -11px;
+  clip-path: inset(0 9px 0 0);
+}
+
+.receipt-dashed {
+  border-top: 1.5px dashed;
+}
+
+/* Micro-animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pillRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes numberBump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ringGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.8));
+  }
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-in {
+  animation: popIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pill-rise {
+  animation: pillRise 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-number-bump {
+  animation: numberBump 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-ring-glow {
+  animation: ringGlow 2.4s ease-in-out infinite;
+}
+
+.animate-toast-progress {
+  transform-origin: left center;
+  animation: toastProgress 5s linear forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area padding for iOS PWA bottom bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Remove number input spin arrows */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Accessibility: Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-pop-in,
+  .animate-sheet-up,
+  .animate-pill-rise,
+  .animate-number-bump,
+  .animate-ring-glow,
+  .animate-toast-progress {
+    animation: none !important;
+    transition: none !important;
+  }
+}
